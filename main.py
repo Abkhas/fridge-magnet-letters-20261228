@@ -80,14 +80,21 @@ Why it fits the brief, criterion by criterion:
    as a complaint about marriage, magnets, or anyone else.
 
 The line itself is frozen exactly as duelled; what this file
-adds around it is only the guard. validate_complaint checks
-the 280-character gate, rejects white-space-only and multi-line
+adds around it is only the guard. It is stored as three named
+beats -- SETUP, EXCHANGE, VERDICT -- joined with single spaces,
+with an import-time assert pinning the joined length at the
+duelled 191 characters, so restructuring the parts can never
+silently drift the bytes. validate_complaint checks the
+280-character gate, rejects white-space-only and multi-line
 text, and also rejects leading or trailing padding, double
-spaces, and tab or control characters, so a future edit fails
-loudly instead of shipping a padded or broken line. The write
-pins newline="\\n" with a UTF-8 round-trip check, so the
-output bytes cannot pick up a translated or doubled newline on
-a different platform, and both graded runs write identical
+spaces, and tab or control characters; it then verifies each
+beat survives verbatim and in order inside the joined line,
+that DIVORCE stays capitalised, and that the colder closer
+ends the line, so a future edit fails loudly instead of
+shipping a padded or broken line. The write pins
+newline="\\n" with a UTF-8 round-trip check, so the output
+bytes cannot pick up a translated or doubled newline on a
+different platform, and both graded runs write identical
 bytes.
 
 Revision note, 28 Dec: this line replaced the ashes-and-pickles
@@ -115,11 +122,28 @@ import os
 # eleven months of not talking; criterion 3 (original) is the
 # unwilling-marriage-counsellor angle instead of a storage gag.
 # 191 characters, one line.
-FRIDGE_COMPLAINT = (
+# The three beats, named so a future edit has to say which beat
+# it is touching: the setup (eleven months of arguing through
+# the door), the exchange (DIVORCE answered with a coupon), and
+# the verdict (the fridge naming Tom, then the flat closer).
+# Joined with single spaces they reproduce the duelled line
+# byte for byte; the length assert below pins that join, so
+# restructuring the parts can never silently drift the bytes.
+SETUP = (
     "You and your wife have argued through my magnet letters "
-    "for 11 months because talking 'escalates.' She spelled "
-    "DIVORCE; you replied with a pizza coupon. I am a fridge, "
-    "Tom. Even I got colder."
+    "for 11 months because talking 'escalates.'"
+)
+EXCHANGE = "She spelled DIVORCE; you replied with a pizza coupon."
+VERDICT = "I am a fridge, Tom. Even I got colder."
+
+FRIDGE_COMPLAINT = " ".join((SETUP, EXCHANGE, VERDICT))
+
+# 191 characters exactly, as duelled. If a beat is ever
+# reworded this fails at import, before anything is written,
+# instead of shipping a line the gate never saw.
+assert len(FRIDGE_COMPLAINT) == 191, (
+    f"champion line drifted to {len(FRIDGE_COMPLAINT)} "
+    "characters; it was duelled at exactly 191"
 )
 
 # The sealed gate: UTF-8 text of 1 to 280 characters, not only
@@ -154,6 +178,25 @@ def validate_complaint(complaint: str) -> str:
     assert all(character.isprintable() for character in complaint), (
         "complaint contains a tab or control character; "
         "one printable line only"
+    )
+    # Beat-level guard, added when the line was restructured
+    # into named parts: each beat must survive verbatim inside
+    # the joined complaint, in order, so a join bug (a dropped
+    # space, a swapped beat) fails here rather than at grading.
+    # The fridge-voice markers are checked too: DIVORCE in
+    # capitals as she spelled it, Tom named in the verdict, and
+    # the colder closer last -- the three details the duels
+    # showed were load-bearing.
+    position = 0
+    for beat in (SETUP, EXCHANGE, VERDICT):
+        found_at = complaint.find(beat, position)
+        assert found_at >= position, (
+            f"beat missing or out of order: {beat!r}"
+        )
+        position = found_at + len(beat)
+    assert "DIVORCE" in complaint, "DIVORCE must stay capitalised"
+    assert complaint.endswith("Even I got colder."), (
+        "the flat colder closer must end the line"
     )
     return complaint
 
