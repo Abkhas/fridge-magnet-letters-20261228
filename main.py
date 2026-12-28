@@ -22,8 +22,11 @@ the shelves and onto the door. For 11 months this fridge has
 not been an appliance; it has been the marriage's only
 communication channel, its magnet letters the medium through
 which a husband and wife argue because talking, in the owner's
-own quoted word, "escalates." That duration is the first beat:
-eleven months of being talked through, never to.
+own quoted word, "escalates." That duration now opens the
+line -- "For 11 months" first, before either spouse is named --
+because the grievance is the sentence served: eleven months of
+being talked through, never to, before the fridge finally
+answers in the only language the house still uses.
 
 The second beat is the exchange itself, and it is deliberately
 asymmetric. She spelled DIVORCE -- six letters, the whole word,
@@ -35,115 +38,135 @@ mismatch of registers, and it needs no explanation because
 everyone has seen a fridge door carry both kinds of message
 side by side.
 
-The fridge's own complaint is the quiet turn: "I am a fridge,
-Tom." Naming the owner there, at the exact moment the fridge
-has to remind him what it actually is, turns a generic owner
-into a specific man being told off by his own appliance for
-conscripting it as a marriage counsellor. It is also the human
-beat: underneath the joke is a couple who cannot talk, and the
-only witness who has read every word of it, letter by letter,
-for eleven months.
+The turn is that the fridge stops being the medium and becomes
+a participant: "Last night I spelled back: COUPON EXPIRED."
+Eleven months of carrying other people's letters earns it one
+message of its own, and it spends that message ruling on his.
+The coupon was his whole reply to DIVORCE; declaring it
+expired is the fridge refusing, at last, to let a discount
+stand as an answer to the end of a marriage. Then the quiet
+sentence: "I am a fridge, Tom." Naming the owner there, at
+the exact moment the fridge has to remind him what it
+actually is, turns a generic owner into a specific man being
+told off by his own appliance for conscripting it as a
+marriage counsellor -- and then being out-argued by it, in
+magnets. It is also the human beat: underneath the joke is a
+couple who cannot talk, and the only witness who has read
+every word of it, letter by letter, for eleven months, has
+finally had to pick a side.
 
-The closer, "Even I got colder.", is deliberately flat after
-the Tom sentence. Earlier refinements tried to make the ending
-cleverer -- a line about the coupon expiring, a line about
-whose turn it was to spell -- and each tested worse, because a
-fridge that has just said "I am a fridge" does not need a
-second punchline; it needs a deadpan verdict. A fridge is the
-coldest thing in the kitchen by design, so "even I" does the
-work: the marriage out-cooled the appliance built to be cold.
-That is the smallest possible tribute to eleven months of
-magnet letters, and the flatness of saying so is the joke's
-full stop.
+The closer, "Even I took sides.", is deliberately flat after
+the Tom sentence. An earlier champion ended on temperature --
+the fridge out-cooled by the marriage -- and it tested as a
+verdict delivered from outside the argument. This line earns
+a stronger one: the fridge has acted, spelled its own message
+on its own door, and the closer merely confesses what the
+spelling already proved. A fridge is supposed to be the
+neutral surface both spouses write on; "even I" does the
+work, because if the appliance has taken sides, the owner's
+coupon defence was indefensible. The flatness of admitting it
+is the joke's full stop.
 
 Why it fits the brief, criterion by criterion:
 
 1. Funny: eleven months of magnet-letter arguments, DIVORCE
-   answered with a pizza coupon, and a fridge out-cooled by a
-   marriage stack three beats in one breath, each worse than
-   the last, with the fridge as the only adult.
+   answered with a pizza coupon, and then the fridge itself
+   spelling back COUPON EXPIRED stack three beats in one
+   breath, each worse than the last, with the appliance as
+   the only adult -- and even it has taken sides.
 2. Human: a named owner, a wife, a marriage conducted through
    a fridge door because talking escalates -- a specific
    couple recognised by anyone who has lived with a silence
-   that needed a medium.
+   that needed a medium, and a witness who finally broke it.
 3. Original: not the usual forgotten-leftovers, door-left-open,
    or stored-something-terrible complaint; the fridge is an
-   unwilling marriage counsellor, and that gives it a motive
-   to complain that no shelf joke has.
-4. One line: 191 characters, inside the 1-to-280 gate, no line
+   unwilling marriage counsellor who resigns by joining the
+   argument, and that gives it a motive to complain that no
+   shelf joke has.
+4. One line: 234 characters, inside the 1-to-280 gate, no line
    break inside the text; the trailing newline is added only
    when writing, and a line end after the last word starts no
    new line under the rules.
 5. Fridge complaint about the owner: every clause is the
    fridge accusing Tom of something he did -- argued through
-   its letters, replied with a coupon -- so it cannot be read
-   as a complaint about marriage, magnets, or anyone else.
+   its letters, replied with a coupon so inadequate the fridge
+   had to answer it -- so it cannot be read as a complaint
+   about marriage, magnets, or anyone else.
 
 The line itself is frozen exactly as duelled; what this file
-adds around it is only the guard. It is stored as three named
-beats -- SETUP, EXCHANGE, VERDICT -- joined with single spaces,
-with an import-time assert pinning the joined length at the
-duelled 191 characters, so restructuring the parts can never
-silently drift the bytes. validate_complaint checks the
+adds around it is only the guard. It is stored as four named
+beats -- SETUP, EXCHANGE, REPLY, VERDICT -- joined with single
+spaces, with an import-time assert pinning the joined length
+at the duelled 234 characters, so restructuring the parts can
+never silently drift the bytes. validate_complaint checks the
 280-character gate, rejects white-space-only and multi-line
 text, and also rejects leading or trailing padding, double
 spaces, and tab or control characters; it then verifies each
 beat survives verbatim and in order inside the joined line,
-that DIVORCE stays capitalised, and that the colder closer
-ends the line, so a future edit fails loudly instead of
-shipping a padded or broken line. The write pins
-newline="\\n" with a UTF-8 round-trip check, so the output
-bytes cannot pick up a translated or doubled newline on a
-different platform, and both graded runs write identical
-bytes.
+that DIVORCE and COUPON EXPIRED stay capitalised as spelled
+on the door, and that the took-sides closer ends the line, so
+a future edit fails loudly instead of shipping a padded or
+broken line. The write pins newline="\\n" with a UTF-8
+round-trip check, so the output bytes cannot pick up a
+translated or doubled newline on a different platform, and
+both graded runs write identical bytes.
 
-Revision note, 28 Dec: this line replaced the ashes-and-pickles
-champion after leap duels showed the magnet-letter line
-beating that champion head-to-head and edging it against the
-strongest live entry on aggregate, where the storage jokes
-kept splitting or losing. Two punctuation details are
-load-bearing and must not be "tidied": the quoted excuse
-'escalates.' keeps its full stop inside the closing single
-quote, and DIVORCE stays in capitals because that is how she
-spelled it on the door, exactly as duelled. Lower-casing
-either would change the bytes the judge reads without changing
+Revision note, 28 Dec: the magnet-letter line replaced the
+ashes-and-pickles champion after leap duels showed it beating
+that champion head-to-head and edging it against the strongest
+live entry on aggregate, where the storage jokes kept
+splitting or losing. A further leap then promoted this
+spelled-back version over the colder-closer champion: it won
+that head-to-head decisively on both judge routes and scored
+stronger against the binding live leg and the newest strong
+entries, because the fridge acting -- spelling its own ruling
+-- beats the fridge merely reporting its temperature. Three
+punctuation details are load-bearing and must not be
+"tidied": the quoted excuse 'escalates.' keeps its full stop
+inside the closing single quote, and DIVORCE and COUPON
+EXPIRED stay in capitals because that is how they were
+spelled on the door, exactly as duelled. Lower-casing any of
+them would change the bytes the judge reads without changing
 the joke, which is precisely the kind of silent drift the
 guard above exists to make loud. Determinism is part of the
 entry: the program is run twice each grading and both runs
-must write the same 191 characters plus one newline, 192
+must write the same 234 characters plus one newline, 235
 bytes.
 """
 
 import os
 
 # The champion complaint, byte-exact as duelled: criterion 1
-# (funny) is the DIVORCE-versus-coupon mismatch and the flat
-# colder closer; criterion 2 (human) is Tom, his wife, and
-# eleven months of not talking; criterion 3 (original) is the
-# unwilling-marriage-counsellor angle instead of a storage gag.
-# 191 characters, one line.
-# The three beats, named so a future edit has to say which beat
+# (funny) is the DIVORCE-versus-coupon mismatch and the fridge
+# spelling back its own ruling; criterion 2 (human) is Tom,
+# his wife, and eleven months of not talking; criterion 3
+# (original) is the unwilling-marriage-counsellor angle instead
+# of a storage gag. 234 characters, one line.
+# The four beats, named so a future edit has to say which beat
 # it is touching: the setup (eleven months of arguing through
-# the door), the exchange (DIVORCE answered with a coupon), and
-# the verdict (the fridge naming Tom, then the flat closer).
-# Joined with single spaces they reproduce the duelled line
-# byte for byte; the length assert below pins that join, so
-# restructuring the parts can never silently drift the bytes.
+# the door, duration first), the exchange (DIVORCE answered
+# with a coupon), the reply (the fridge spelling back COUPON
+# EXPIRED), and the verdict (the fridge naming Tom, then the
+# flat took-sides closer). Joined with single spaces they
+# reproduce the duelled line byte for byte; the length assert
+# below pins that join, so restructuring the parts can never
+# silently drift the bytes.
 SETUP = (
-    "You and your wife have argued through my magnet letters "
-    "for 11 months because talking 'escalates.'"
+    "For 11 months you and your wife have argued through my "
+    "magnet letters because talking 'escalates.'"
 )
 EXCHANGE = "She spelled DIVORCE; you replied with a pizza coupon."
-VERDICT = "I am a fridge, Tom. Even I got colder."
+REPLY = "Last night I spelled back: COUPON EXPIRED."
+VERDICT = "I am a fridge, Tom. Even I took sides."
 
-FRIDGE_COMPLAINT = " ".join((SETUP, EXCHANGE, VERDICT))
+FRIDGE_COMPLAINT = " ".join((SETUP, EXCHANGE, REPLY, VERDICT))
 
-# 191 characters exactly, as duelled. If a beat is ever
+# 234 characters exactly, as duelled. If a beat is ever
 # reworded this fails at import, before anything is written,
 # instead of shipping a line the gate never saw.
-assert len(FRIDGE_COMPLAINT) == 191, (
+assert len(FRIDGE_COMPLAINT) == 234, (
     f"champion line drifted to {len(FRIDGE_COMPLAINT)} "
-    "characters; it was duelled at exactly 191"
+    "characters; it was duelled at exactly 234"
 )
 
 # The sealed gate: UTF-8 text of 1 to 280 characters, not only
@@ -184,19 +207,23 @@ def validate_complaint(complaint: str) -> str:
     # the joined complaint, in order, so a join bug (a dropped
     # space, a swapped beat) fails here rather than at grading.
     # The fridge-voice markers are checked too: DIVORCE in
-    # capitals as she spelled it, Tom named in the verdict, and
-    # the colder closer last -- the three details the duels
+    # capitals as she spelled it, COUPON EXPIRED in capitals as
+    # the fridge spelled it back, Tom named in the verdict, and
+    # the took-sides closer last -- the details the duels
     # showed were load-bearing.
     position = 0
-    for beat in (SETUP, EXCHANGE, VERDICT):
+    for beat in (SETUP, EXCHANGE, REPLY, VERDICT):
         found_at = complaint.find(beat, position)
         assert found_at >= position, (
             f"beat missing or out of order: {beat!r}"
         )
         position = found_at + len(beat)
     assert "DIVORCE" in complaint, "DIVORCE must stay capitalised"
-    assert complaint.endswith("Even I got colder."), (
-        "the flat colder closer must end the line"
+    assert "COUPON EXPIRED" in complaint, (
+        "COUPON EXPIRED must stay capitalised as spelled back"
+    )
+    assert complaint.endswith("Even I took sides."), (
+        "the flat took-sides closer must end the line"
     )
     return complaint
 
